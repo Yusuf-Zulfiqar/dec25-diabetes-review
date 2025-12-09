@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yusuf Zulfiqar - Omnipod 5 Optimisation Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a68;
+            --text-muted: #6b7280;
+            --accent-blue: #0066cc;
+            --accent-teal: #0d9488;
+            --range-green: #22c55e;
+            --range-yellow: #eab308;
+            --range-orange: #f97316;
+            --range-red: #ef4444;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d3561 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05));
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 1rem;
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            padding: 0.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-primary);
+        }
+
+        .nav-tab.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .card-title {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Key Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .metric-target {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        /* TIR Bar */
+        .tir-bar {
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            overflow: hidden;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tir-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tir-segment:hover {
+            filter: brightness(1.1);
+        }
+
+        .tir-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tir-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tir-legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Key Points */
+        .key-point {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+
+        .key-point.critical {
+            background: #fee2e2;
+            border-left-color: #ef4444;
+        }
+
+        .key-point.success {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+
+        .key-point.info {
+            background: #e0f2fe;
+            border-left-color: #0284c7;
+        }
+
+        .key-point-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .key-point-content h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .key-point-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Recommendations Table */
+        .rec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .rec-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: var(--bg-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .rec-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+
+        .rec-table tr:hover {
+            background: var(--bg-primary);
+        }
+
+        .current-value {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            background: #fef3c7;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .proposed-value {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            background: #d1fae5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Day Analysis */
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .day-card {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .day-card.excellent {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-color: #10b981;
+        }
+
+        .day-card.good {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-color: #f59e0b;
+        }
+
+        .day-card.poor {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-color: #ef4444;
+        }
+
+        .day-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .day-tir {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .day-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        /* Collapsible sections */
+        .collapsible {
+            cursor: pointer;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .collapsible:hover {
+            background: var(--bg-primary);
+        }
+
+        .collapsible h4 {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .collapsible-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.open .collapsible-icon {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            margin-top: -0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .collapsible-content.open {
+            max-height: 1000px;
+        }
+
+        .collapsible-inner {
+            padding: 1.25rem;
+        }
+
+        /* Action Items */
+        .action-list {
+            list-style: none;
+        }
+
+        .action-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .action-item:last-child {
+            border-bottom: none;
+        }
+
+        .action-priority {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .action-priority.high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .action-priority.medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .action-priority.low {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .action-content h5 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Exam Strategy Section */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-blue);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.65rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 2px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                font-size: 11pt;
+            }
+            .nav-tabs {
+                display: none;
+            }
+            .section {
+                display: block !important;
+                page-break-inside: avoid;
+                margin-bottom: 2rem;
+            }
+            .header {
+                background: #1a1a2e !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .collapsible-content {
+                max-height: none !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-tabs {
+                overflow-x: auto;
+            }
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.9rem; }
+        .font-mono { font-family: 'SF Mono', 'Monaco', monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Omnipod 5 Optimisation Review & Recommendations</h1>
+                <div class="header-meta">
+                    <span><strong>Patient:</strong> Yusuf Zulfiqar</span>
+                    <span><strong>DOB:</strong> 4 August 2010 (Age 15)</span>
+                    <span><strong>Review Period:</strong> 26 Nov – 9 Dec 2025</span>
+                    <span class="badge">Pre-GCSE Review</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="summary">Summary</button>
+            <button class="nav-tab" data-section="analysis">Data Analysis</button>
+            <button class="nav-tab" data-section="recommendations">Setting Changes</button>
+            <button class="nav-tab" data-section="behaviour">Behavioural Strategies</button>
+            <button class="nav-tab" data-section="exam">Exam Strategy</button>
+            <button class="nav-tab" data-section="actions">Action Items</button>
+        </nav>
+
+        <!-- Summary Section -->
+        <section id="summary" class="section active">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #f59e0b;">65%</div>
+                    <div class="metric-label">Time in Range</div>
+                    <div class="metric-target">Target: ≥70% (ideal ≥80%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #ef4444;">34%</div>
+                    <div class="metric-label">Time Above Range</div>
+                    <div class="metric-target">Target: &lt;25%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">9.3</div>
+                    <div class="metric-label">Average Glucose (mmol/L)</div>
+                    <div class="metric-target">Target: 7.0–8.5</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">7.3%</div>
+                    <div class="metric-label">GMI (56 mmol/mol)</div>
+                    <div class="metric-target">Target: &lt;7.0%</div>
+                </div>
+            </div>
+
+            <!-- TIR Bar -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #e0f2fe; color: #0284c7;">📊</div>
+                    <div class="card-title">14-Day Glucose Distribution</div>
+                </div>
+                <div class="tir-bar">
+                    <div class="tir-segment" style="width: 0%; background: #991b1b;"></div>
+                    <div class="tir-segment" style="width: 1%; background: #dc2626;">1%</div>
+                    <div class="tir-segment" style="width: 65%; background: #22c55e;">65%</div>
+                    <div class="tir-segment" style="width: 21%; background: #eab308;">21%</div>
+                    <div class="tir-segment" style="width: 13%; background: #f97316;">13%</div>
+                </div>
+                <div class="tir-legend">
+                    <div class="tir-legend-item"><div class="tir-legend-dot" style="background: #991b1b;"></div> Very Low (&lt;3.0): 0%</div>
+                    <div class="tir-legend-item"><div class="tir-legend-dot" style="background: #dc2626;"></div> Low (3.0–3.8): 1%</div>
+                    <div class="tir-legend-item"><div class="tir-legend-dot" style="background: #22c55e;"></div> In Range (3.9–10): 65%</div>
+                    <div class="tir-legend-item"><div class="tir-legend-dot" style="background: #eab308;"></div> High (10.1–13.9): 21%</div>
+                    <div class="tir-legend-item"><div class="tir-legend-dot" style="background: #f97316;"></div> Very High (&gt;13.9): 13%</div>
+                </div>
+            </div>
+
+            <!-- Key Findings -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #fef3c7; color: #d97706;">🔑</div>
+                    <div class="card-title">Key Findings</div>
+                </div>
+
+                <div class="key-point critical">
+                    <div class="key-point-icon">🚨</div>
+                    <div class="key-point-content">
+                        <h4>Post-Meal Spikes Are the Primary Issue</h4>
+                        <p>Glucose frequently rises to 13–18 mmol/L after meals, particularly lunch and evening meals. The Omnipod 5 system frequently enters "Automated Max Delivery" mode, indicating basal compensation for inadequate bolus coverage.</p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <div class="key-point-icon">⚠️</div>
+                    <div class="key-point-content">
+                        <h4>High Day-to-Day Variability</h4>
+                        <p>TIR ranges from 32% (30 Nov) to 88% (4 Dec). This suggests the settings <em>can</em> achieve good control, but behavioural or situational factors disrupt consistency. The algorithm needs stable patterns to optimise.</p>
+                    </div>
+                </div>
+
+                <div class="key-point success">
+                    <div class="key-point-icon">✅</div>
+                    <div class="key-point-content">
+                        <h4>Hypoglycaemia Risk Is Very Low</h4>
+                        <p>Only 1% time below range with 0% very low. This provides significant safety margin to strengthen insulin settings without increasing hypo risk.</p>
+                    </div>
+                </div>
+
+                <div class="key-point info">
+                    <div class="key-point-icon">💡</div>
+                    <div class="key-point-content">
+                        <h4>Exam Performance Implications</h4>
+                        <p>Research shows glucose &gt;10 mmol/L reduces cognitive processing speed and working memory. With 34% of time above range, Yusuf's revision and exam performance may be affected. Stable glucose (5.5–9 mmol/L) supports optimal brain function.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysis" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #e0f2fe; color: #0284c7;">📅</div>
+                    <div class="card-title">Daily TIR Performance</div>
+                </div>
+                <p class="text-muted mb-1">Click any day to see it was an excellent, good, or poor control day:</p>
+                <div class="day-grid">
+                    <div class="day-card good">
+                        <div class="day-date">Wed 26 Nov</div>
+                        <div class="day-tir">79%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                    <div class="day-card excellent">
+                        <div class="day-date">Thu 27 Nov</div>
+                        <div class="day-tir">85%</div>
+                        <div class="day-label">Excellent</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Fri 28 Nov</div>
+                        <div class="day-tir">60%</div>
+                        <div class="day-label">Moderate</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Sat 29 Nov</div>
+                        <div class="day-tir">56%</div>
+                        <div class="day-label">Moderate</div>
+                    </div>
+                    <div class="day-card poor">
+                        <div class="day-date">Sun 30 Nov</div>
+                        <div class="day-tir">32%</div>
+                        <div class="day-label">Poor</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Mon 1 Dec</div>
+                        <div class="day-tir">73%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Tue 2 Dec</div>
+                        <div class="day-tir">61%</div>
+                        <div class="day-label">Moderate</div>
+                    </div>
+                    <div class="day-card poor">
+                        <div class="day-date">Wed 3 Dec</div>
+                        <div class="day-tir">46%</div>
+                        <div class="day-label">Poor</div>
+                    </div>
+                    <div class="day-card excellent">
+                        <div class="day-date">Thu 4 Dec</div>
+                        <div class="day-tir">88%</div>
+                        <div class="day-label">Excellent</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Fri 5 Dec</div>
+                        <div class="day-tir">67%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Sat 6 Dec</div>
+                        <div class="day-tir">67%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Sun 7 Dec</div>
+                        <div class="day-tir">58%</div>
+                        <div class="day-label">Moderate</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Mon 8 Dec</div>
+                        <div class="day-tir">70%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                    <div class="day-card good">
+                        <div class="day-date">Tue 9 Dec</div>
+                        <div class="day-tir">78%</div>
+                        <div class="day-label">Good</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pattern Analysis -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #fce7f3; color: #be185d;">🔍</div>
+                    <div class="card-title">Pattern Analysis</div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>📈 Sunday 30 November — Worst Control Day</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Statistics:</strong> TIR 32%, Very High 47%, Median glucose 13.7 mmol/L</p>
+                        <p><strong>What Happened:</strong></p>
+                        <ul>
+                            <li>12 boluses given throughout the day (vs. average 4.9/day) — reactive "stacking"</li>
+                            <li>Multiple correction boluses with high insulin-on-board</li>
+                            <li>Started morning already elevated (likely overnight drift)</li>
+                            <li>System in Manual Mode 48% of the day</li>
+                        </ul>
+                        <p><strong>Learning:</strong> When glucose is elevated, the pattern of repeated corrections with high IOB creates instability. Better to wait, correct once with confidence, and let the algorithm stabilise.</p>
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>✅ Thursday 4 December — Best Control Day</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Statistics:</strong> TIR 88%, Average 7.8 mmol/L, only 6% above 13.9</p>
+                        <p><strong>What Worked:</strong></p>
+                        <ul>
+                            <li>Only 2 boluses (meal-focused, not reactive)</li>
+                            <li>System in Automated Mode 100%</li>
+                            <li>Lower carb day (63g total) — reduced meal spikes</li>
+                            <li>Stable overnight leading to good morning start</li>
+                        </ul>
+                        <p><strong>Learning:</strong> Fewer, well-timed boluses with reduced carb load produces excellent results. This pattern is replicable.</p>
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>🍽️ Post-Meal Patterns</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Observation:</strong> Most days show glucose spikes 1-2 hours after lunch and dinner, reaching 13-18 mmol/L before the algorithm brings it down.</p>
+                        <p><strong>Evidence from data:</strong></p>
+                        <ul>
+                            <li>Boluses frequently given <em>at</em> meal time rather than 10-15 minutes before</li>
+                            <li>Large carb meals (50-75g) producing predictable spikes</li>
+                            <li>Automated Max Delivery frequently engaged post-meal (algorithm compensating)</li>
+                        </ul>
+                        <p><strong>Implication:</strong> Pre-bolusing by 10-15 minutes could prevent most spikes without changing settings.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #f3e8ff; color: #7c3aed;">⚙️</div>
+                    <div class="card-title">Current Omnipod 5 Settings</div>
+                </div>
+                <table class="rec-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Current Setting</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td>Active Insulin Time</td>
+                        <td><span class="current-value">2.5 hours</span></td>
+                        <td>Standard setting</td>
+                    </tr>
+                    <tr>
+                        <td>Basal Rate (all times)</td>
+                        <td><span class="current-value">1.25 U/hr (30 U/day)</span></td>
+                        <td>Algorithm adjusts this automatically</td>
+                    </tr>
+                    <tr>
+                        <td>Insulin:Carb Ratio</td>
+                        <td><span class="current-value">1:8 (all times)</span></td>
+                        <td>Uniform throughout day</td>
+                    </tr>
+                    <tr>
+                        <td>Correction Factor (ISF)</td>
+                        <td><span class="current-value">2.0 mmol/L per unit (all times)</span></td>
+                        <td>Quite aggressive, uniform</td>
+                    </tr>
+                    <tr>
+                        <td>Target Glucose</td>
+                        <td><span class="current-value">6.1 mmol/L</span></td>
+                        <td>Standard target</td>
+                    </tr>
+                    <tr>
+                        <td>Max Bolus</td>
+                        <td><span class="current-value">27 U</span></td>
+                        <td>Generous limit</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #d1fae5; color: #059669;">💉</div>
+                    <div class="card-title">Proposed Setting Adjustments</div>
+                </div>
+                <p class="text-muted mb-1">These recommendations should be discussed with the diabetes team. Changes should be implemented one at a time to assess impact.</p>
+
+                <table class="rec-table">
+                    <tr>
+                        <th>Setting</th>
+                        <th>Current</th>
+                        <th>Proposed</th>
+                        <th>Rationale</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Insulin:Carb Ratio (Breakfast)</strong><br><span class="text-muted text-sm">06:00–10:00</span></td>
+                        <td><span class="current-value">1:8</span></td>
+                        <td><span class="proposed-value">1:7</span></td>
+                        <td>Morning insulin resistance is higher in teens. Dawn phenomenon may require stronger ratio.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Insulin:Carb Ratio (Lunch)</strong><br><span class="text-muted text-sm">10:00–15:00</span></td>
+                        <td><span class="current-value">1:8</span></td>
+                        <td><span class="proposed-value">1:7</span></td>
+                        <td>Consistent afternoon spikes suggest lunch coverage is insufficient. School meals may have higher GI.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Insulin:Carb Ratio (Dinner)</strong><br><span class="text-muted text-sm">17:00–21:00</span></td>
+                        <td><span class="current-value">1:8</span></td>
+                        <td><span class="proposed-value">1:7</span></td>
+                        <td>Evening spikes prominent in data. May need further strengthening to 1:6 if ineffective.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Correction Factor (Daytime)</strong><br><span class="text-muted text-sm">06:00–22:00</span></td>
+                        <td><span class="current-value">2.0 mmol/L</span></td>
+                        <td><span class="proposed-value">1.8 mmol/L</span></td>
+                        <td>Current ISF may be too conservative for daytime corrections. Test cautiously.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Correction Factor (Overnight)</strong><br><span class="text-muted text-sm">22:00–06:00</span></td>
+                        <td><span class="current-value">2.0 mmol/L</span></td>
+                        <td><span class="proposed-value">2.2 mmol/L</span></td>
+                        <td>Slightly weaker overnight to provide safety buffer during sleep.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="key-point info">
+                <div class="key-point-icon">📋</div>
+                <div class="key-point-content">
+                    <h4>Implementation Strategy</h4>
+                    <p><strong>Week 1:</strong> Change I:C ratio to 1:7 for lunch only. Observe for 5-7 days.<br>
+                    <strong>Week 2:</strong> If successful, extend 1:7 to breakfast and dinner.<br>
+                    <strong>Week 3:</strong> If post-meal spikes persist, strengthen to 1:6 for the problem meal(s).<br>
+                    <strong>Week 4:</strong> Consider ISF adjustment if corrections are slow to bring glucose down.</p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <div class="key-point-icon">⚠️</div>
+                <div class="key-point-content">
+                    <h4>Safety Note</h4>
+                    <p>Current hypo rate is very low (1%). If strengthening settings leads to increased lows (&gt;4% time below 3.9), revert changes and consult diabetes team. Always carry fast-acting glucose.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Behaviour Section -->
+        <section id="behaviour" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #fef3c7; color: #d97706;">🎯</div>
+                    <div class="card-title">Behavioural Strategies (No Setting Changes Required)</div>
+                </div>
+                <p class="text-muted mb-1">These strategies can improve TIR immediately without changing pump settings:</p>
+
+                <div class="collapsible open" onclick="toggleCollapsible(this)">
+                    <h4>⏱️ Pre-Bolus Timing</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content open">
+                    <div class="collapsible-inner">
+                        <p><strong>Current Pattern:</strong> Boluses often given at meal start or after eating begins.</p>
+                        <p><strong>Target:</strong> Bolus 10-15 minutes before eating when glucose is in range (4-8 mmol/L).</p>
+                        <p><strong>Adjustment Rules:</strong></p>
+                        <ul>
+                            <li><strong>Glucose &lt;5 mmol/L:</strong> Bolus at meal start (no pre-bolus)</li>
+                            <li><strong>Glucose 5-8 mmol/L:</strong> Pre-bolus 15 minutes</li>
+                            <li><strong>Glucose 8-12 mmol/L:</strong> Pre-bolus 20 minutes</li>
+                            <li><strong>Glucose &gt;12 mmol/L:</strong> Pre-bolus 20-30 minutes, consider correction before eating</li>
+                        </ul>
+                        <p><strong>Expected Impact:</strong> Can reduce post-meal spikes by 2-4 mmol/L peak without any setting changes.</p>
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>🔢 Carbohydrate Awareness</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Current Pattern:</strong> Daily carbs range 46g to 214g — high variability makes algorithm learning difficult.</p>
+                        <p><strong>Best Control Days:</strong> Thursday 4 Dec (63g carbs, 88% TIR), Thursday 27 Nov (214g but 85% TIR with 8 well-timed boluses).</p>
+                        <p><strong>Strategy:</strong></p>
+                        <ul>
+                            <li>Consistent carb amounts at similar times help the Omnipod 5 learn patterns</li>
+                            <li>For high-carb meals (&gt;60g), consider splitting: eat half, wait 15 mins, eat remainder</li>
+                            <li>Lower GI choices at lunch (wholemeal bread, protein-paired carbs) reduce spike height</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>🚫 Avoid Correction Stacking</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Observed Issue:</strong> On 30 November, 12 boluses were given with high insulin-on-board, creating instability.</p>
+                        <p><strong>Rule:</strong> After a correction, wait at least 2 hours before correcting again (matches the 2.5hr Active Insulin Time).</p>
+                        <p><strong>If Glucose Is Stuck High:</strong></p>
+                        <ul>
+                            <li>Check Pod site — absorption issues are common if site is &gt;2 days old</li>
+                            <li>Consider whether a meal was under-counted</li>
+                            <li>One confident correction is better than multiple small ones</li>
+                            <li>Trust the algorithm — Automated Max Delivery is working</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="collapsible" onclick="toggleCollapsible(this)">
+                    <h4>🌙 Overnight Stability</h4>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <p><strong>Observation:</strong> Days with stable overnight glucose (waking 5-8 mmol/L) tend to have better overall TIR.</p>
+                        <p><strong>Strategy:</strong></p>
+                        <ul>
+                            <li>Finish eating by 20:00-21:00 when possible</li>
+                            <li>If evening meal is late, reduce carbs to allow glucose to stabilise before sleep</li>
+                            <li>Check glucose is &lt;10 mmol/L at bedtime — if higher, consider small correction</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Strategy Section -->
+        <section id="exam" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #e0f2fe; color: #0284c7;">📚</div>
+                    <div class="card-title">GCSE Exam Season Glucose Strategy</div>
+                </div>
+
+                <div class="key-point info">
+                    <div class="key-point-icon">🧠</div>
+                    <div class="key-point-content">
+                        <h4>Why This Matters for Exams</h4>
+                        <p>Research consistently shows that glucose levels directly affect cognitive performance. At glucose &gt;10 mmol/L, processing speed slows and working memory is impaired. At &gt;13 mmol/L, exam performance can drop significantly. Stable glucose (5.5-9 mmol/L) supports optimal concentration, recall, and stamina during 2+ hour exam papers.</p>
+                    </div>
+                </div>
+
+                <h4 class="mb-1" style="margin-top: 1.5rem;">Preparation Timeline</h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Now – February 2026</div>
+                        <div class="timeline-content">
+                            <strong>Optimise Settings</strong>
+                            <p>Implement I:C and ISF changes. Target: consistent 70%+ TIR. The Omnipod 5 algorithm needs 2-3 months of stable patterns to fully optimise.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">March – April 2026</div>
+                        <div class="timeline-content">
+                            <strong>Stress-Test the System</strong>
+                            <p>Practice exam conditions during mock exams. Note any glucose patterns during timed papers. Adjust if stress hormones cause unexpected rises.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">May – June 2026</div>
+                        <div class="timeline-content">
+                            <strong>Exam Period Protocol</strong>
+                            <p>Implement exam-day strategies (see below). Ensure access arrangements are in place for glucose management during papers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-1" style="margin-top: 1.5rem;">Exam Day Protocol</h4>
+                <div class="key-point success">
+                    <div class="key-point-icon">✅</div>
+                    <div class="key-point-content">
+                        <h4>Pre-Exam (Morning of)</h4>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                            <li>Familiar, low-GI breakfast (e.g., eggs on toast, porridge with protein)</li>
+                            <li>Pre-bolus as normal (10-15 mins)</li>
+                            <li>Check glucose 30 mins before exam — target 6-9 mmol/L</li>
+                            <li>If &gt;12 mmol/L, take conservative correction (1-2 units)</li>
+                            <li>If &lt;6 mmol/L, have 10-15g fast carbs without bolus</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-point success">
+                    <div class="key-point-icon">✅</div>
+                    <div class="key-point-content">
+                        <h4>During Exam</h4>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                            <li>Dexcom receiver or phone visible (as per access arrangements)</li>
+                            <li>Fast-acting glucose on desk (as per access arrangements)</li>
+                            <li>If alarm sounds: quick glance, treat if needed, return to paper</li>
+                            <li>If feeling "off" — check glucose regardless of what CGM shows</li>
+                            <li>Rest breaks can be used for diabetes management if needed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-point success">
+                    <div class="key-point-icon">✅</div>
+                    <div class="key-point-content">
+                        <h4>Between Exams</h4>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+                            <li>Lunch bolus as normal — don't skip meals</li>
+                            <li>Moderate carbs (40-50g) to avoid afternoon spike during PM exams</li>
+                            <li>Check glucose 30 mins before next paper</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions Section -->
+        <section id="actions" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #fee2e2; color: #dc2626;">📋</div>
+                    <div class="card-title">Action Items for Clinic Discussion</div>
+                </div>
+
+                <ul class="action-list">
+                    <li class="action-item">
+                        <div class="action-priority high">1</div>
+                        <div class="action-content">
+                            <h5>Review and Approve I:C Ratio Changes</h5>
+                            <p>Propose moving from 1:8 to 1:7 for all daytime periods (breakfast, lunch, dinner). Request team approval and timeline for implementation.</p>
+                        </div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority high">2</div>
+                        <div class="action-content">
+                            <h5>Discuss ISF Time-Segmentation</h5>
+                            <p>Current 2.0 mmol/L uniform setting. Consider 1.8 daytime / 2.2 overnight split to improve daytime corrections while maintaining overnight safety.</p>
+                        </div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority medium">3</div>
+                        <div class="action-content">
+                            <h5>Pre-Bolus Timing Education</h5>
+                            <p>Reinforce importance of 10-15 minute pre-bolus. Consider whether reminder app or alarm would help Yusuf implement consistently.</p>
+                        </div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority medium">4</div>
+                        <div class="action-content">
+                            <h5>Review Pod Site Rotation</h5>
+                            <p>Some high days may correlate with absorption issues. Confirm rotation schedule and check for any site-related problems.</p>
+                        </div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority low">5</div>
+                        <div class="action-content">
+                            <h5>Schedule Pre-Exam Review</h5>
+                            <p>Book clinic appointment for April 2026 (before exam season) to fine-tune settings based on mock exam patterns and confirm exam-day protocol.</p>
+                        </div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority low">6</div>
+                        <div class="action-content">
+                            <h5>Confirm School Access Arrangements</h5>
+                            <p>Ensure JCQ documentation is complete for exam accommodations: CGM visibility, glucose treatment access, and rest breaks if needed.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: #d1fae5; color: #059669;">🎯</div>
+                    <div class="card-title">Target Goals</div>
+                </div>
+                <table class="rec-table">
+                    <tr>
+                        <th>Metric</th>
+                        <th>Current</th>
+                        <th>4-Week Target</th>
+                        <th>Pre-Exam Target</th>
+                    </tr>
+                    <tr>
+                        <td>Time in Range (3.9-10)</td>
+                        <td>65%</td>
+                        <td>70%</td>
+                        <td>≥75%</td>
+                    </tr>
+                    <tr>
+                        <td>Time Very High (&gt;13.9)</td>
+                        <td>13%</td>
+                        <td>&lt;10%</td>
+                        <td>&lt;5%</td>
+                    </tr>
+                    <tr>
+                        <td>Average Glucose</td>
+                        <td>9.3 mmol/L</td>
+                        <td>8.5 mmol/L</td>
+                        <td>7.5-8.0 mmol/L</td>
+                    </tr>
+                    <tr>
+                        <td>GMI</td>
+                        <td>7.3%</td>
+                        <td>7.0%</td>
+                        <td>&lt;7.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Time Below Range</td>
+                        <td>1%</td>
+                        <td>&lt;4%</td>
+                        <td>&lt;4%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border-light);">
+                <p class="text-muted">Document prepared for clinic discussion</p>
+                <p class="text-sm text-muted">Based on Glooko data: 26 November – 9 December 2025</p>
+                <button onclick="window.print()" style="margin-top: 1rem; padding: 0.75rem 1.5rem; background: var(--accent-blue); color: white; border: none; border-radius: 8px; font-family: inherit; font-weight: 500; cursor: pointer;">
+                    🖨️ Print This Document
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update tabs
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update sections
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(tab.dataset.section).classList.add('active');
+            });
+        });
+
+        // Collapsible sections
+        function toggleCollapsible(element) {
+            element.classList.toggle('open');
+            const content = element.nextElementSibling;
+            content.classList.toggle('open');
+        }
+
+        // Initialize first collapsible as open in behaviour section
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstCollapsible = document.querySelector('#behaviour .collapsible');
+            if (firstCollapsible) {
+                firstCollapsible.classList.add('open');
+                firstCollapsible.nextElementSibling.classList.add('open');
+            }
+        });
+    </script>
+</body>
+</html>
